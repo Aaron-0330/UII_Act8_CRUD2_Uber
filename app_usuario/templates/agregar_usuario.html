@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Usuario</title> {# Título cambiado a "Agregar Usuario" #}
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; color: #333; }
+        h1 { color: #0056b3; text-align: center; margin-bottom: 30px; }
+        form { max-width: 500px; margin: 20px auto; padding: 25px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; color: #555; }
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: calc(100% - 22px); /* Ajuste para padding */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box; /* Incluir padding y border en el width */
+        }
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        button[type="submit"]:hover { background-color: #218838; }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Agregar Nuevo Usuario</h1> {# Encabezado cambiado a "Agregar Nuevo Usuario" #}
+    <form method="post">
+        {% csrf_token %} {# Importante para seguridad en Django #}
+        
+        <label for="id_nombre">Nombre:</label>
+        <input type="text" id="id_nombre" name="nombre" required maxlength="100"> {# Ajustado maxlength #}
+
+        <label for="id_email">Email:</label>
+        <input type="email" id="id_email" name="email" required> {# Nuevo campo email #}
+
+        <label for="id_telefono">Teléfono:</label>
+        <input type="text" id="id_telefono" name="telefono" maxlength="15"> {# Ajustado maxlength y ya no es required #}
+
+        <label for="id_rol">Rol:</label>
+        <select id="id_rol" name="rol"> {# Nuevo campo select para el rol #}
+            <option value="pasajero">Pasajero</option>
+            <option value="conductor">Conductor</option>
+        </select>
+
+        <button type="submit">Guardar Usuario</button> {# Texto del botón cambiado #}
+    </form>
+    <a href="{% url 'lista_usuarios' %}" class="back-link">Volver al listado de usuarios</a> {# URL nombrada #}
+</body>
+</html>

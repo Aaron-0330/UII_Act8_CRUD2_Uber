@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles del Usuario: {{ usuario.nombre }}</title> {# Título dinámico #}
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; color: #333; }
+        h1 { color: #0056b3; text-align: center; margin-bottom: 30px; }
+        .user-details-card {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .user-details-card p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .user-details-card p strong {
+            color: #0056b3;
+            display: inline-block;
+            width: 150px; /* Ancho fijo para las etiquetas */
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            font-size: 1em;
+            margin: 0 10px;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+        .btn:hover { opacity: 0.9; }
+        .editar { background-color: #007bff; }
+        .borrar { background-color: #dc3545; }
+        .volver { background-color: #6c757d; }
+    </style>
+</head>
+<body>
+    <h1>Detalles del Usuario</h1>
+    
+    <div class="user-details-card">
+        <p><strong>ID:</strong> {{ usuario.id }}</p>
+        <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+        <p><strong>Email:</strong> {{ usuario.email }}</p>
+        <p><strong>Teléfono:</strong> {{ usuario.telefono|default:"No especificado" }}</p>
+        <p><strong>Rol:</strong> {{ usuario.rol|capfirst }}</p>
+        <p><strong>Fecha de Registro:</strong> {{ usuario.fecha_registro|date:"d M Y H:i" }}</p>
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'editar_usuario' usuario.id %}" class="btn editar">Editar Usuario</a>
+        <a href="{% url 'borrar_usuario' usuario.id %}" class="btn borrar">Borrar Usuario</a>
+        <a href="{% url 'lista_usuarios' %}" class="btn volver">Volver al listado</a>
+    </div>
+</body>
+</html>

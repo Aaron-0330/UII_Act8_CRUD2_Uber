@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Borrado de Usuario</title> {# Título actualizado #}
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; color: #333; }
+        h1 { color: #dc3545; text-align: center; margin-bottom: 20px; } /* Color rojo para la advertencia */
+        p { text-align: center; font-size: 1.1em; margin-bottom: 25px; color: #555; }
+        .user-details {
+            background-color: #fff;
+            border: 1px solid #ffc107; /* Borde amarillo para resaltar */
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .user-details strong { color: #333; }
+        .actions { text-align: center; margin-top: 30px; }
+        .btn { padding: 12px 25px; text-decoration: none; color: white; margin: 10px; border-radius: 5px; font-size: 1.05em; transition: background-color 0.3s ease; border: none; cursor: pointer; }
+        .btn:hover { opacity: 0.9; }
+        .confirmar { background-color: #dc3545; } /* Rojo para confirmar */
+        .cancelar { background-color: #6c757d; } /* Gris para cancelar */
+    </style>
+</head>
+<body>
+    <h1>¿Estás seguro de querer borrar este usuario?</h1>
+    
+    <div class="user-details">
+        <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+        <p><strong>Email:</strong> {{ usuario.email }}</p>
+        <p><strong>Teléfono:</strong> {{ usuario.telefono|default:"N/A" }}</p>
+        <p><strong>Rol:</strong> {{ usuario.rol|capfirst }}</p>
+        <p><strong>Fecha de Registro:</strong> {{ usuario.fecha_registro|date:"d M Y H:i" }}</p>
+    </div>
+
+    <div class="actions">
+        <form method="post" style="display: inline;"> {# Para que los botones estén en la misma línea #}
+            {% csrf_token %}
+            <button type="submit" class="btn confirmar">Sí, Borrar Usuario</button> {# Texto del botón actualizado #}
+        </form>
+        <a href="{% url 'lista_usuarios' %}" class="btn cancelar">Cancelar</a> {# URL nombrada #}
+    </div>
+</body>
+</html>
